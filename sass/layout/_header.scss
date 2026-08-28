@@ -1,0 +1,135 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixin" as *;
+
+.l-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background: $white;
+  z-index: 30;
+}
+
+.l-header__inner {
+  display: flex;
+  padding-inline: 20px;
+  height: inherit;
+  align-items: center;
+
+  @include mq(lg) {
+    padding-inline: 24px;
+  }
+}
+
+.l-header__logo {
+  a {
+    img {
+      display: block;
+      width: 210px;
+
+      @include mq(lg) {
+        width: 183px;
+      }
+    }
+  }
+}
+
+.l-header__button {
+  margin-left: 4px;
+}
+
+.l-header__open {
+  margin-left: auto;
+  line-height: 0;
+
+  @include mq(lg) {
+    display: none;
+  }
+}
+
+.l-header__nav {
+  display: none;
+  @include mq(lg) {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.l-header__nav-list {
+  display: flex;
+  gap: 12px;
+}
+
+.l-header__nav-link {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+  transition: color 0.3s, text-decoration-color 0.2s;
+
+  &:hover {
+    color: $main-color;
+    text-decoration-color: $main-color;
+  }
+}
+
+/* =======================
+ハンバーガーアイコン
+=========================== */
+.l-header__hamburger {
+  position: relative;
+  width: 32px;
+  height: 27px;
+
+  &.is-open {
+    .l-header__hamburger-bar:nth-child(1) {
+      top: 10px;
+      width: 100%;
+      transform: rotate(45deg);
+    }
+    .l-header__hamburger-bar:nth-child(2) {
+      display: none;
+    }
+    .l-header__hamburger-bar:nth-child(3) {
+      top: 10px;
+      transform: rotate(-45deg);
+    }
+    .l-header__hamburger-dot {
+      display: none;
+    }
+  }
+}
+
+.l-header__hamburger-bar {
+  position: absolute;
+  left: 0;
+  width: 32px;
+  height: 3px;
+  border-radius: 6px;
+  background: $blown;
+  transition: transform 0.3s linear, top 0.3s linear;
+
+  &:nth-child(1) {
+    top: 0;
+    width: 25.6px;
+  }
+  &:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  &:nth-child(3) {
+    bottom: 0;
+  }
+}
+
+.l-header__hamburger-dot {
+  position: absolute;
+  top: 0;
+  left: 27px;
+  width: 4.8px;
+  height: 3px;
+  border-radius: 6px;
+  background: $blown;
+}

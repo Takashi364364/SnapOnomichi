@@ -1,0 +1,8 @@
+@use "sass:map";
+@use "../foundation/variables" as *;
+
+@mixin mq($breakpoint: md) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}

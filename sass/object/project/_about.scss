@@ -1,0 +1,384 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.p-about {
+  padding-top: 32px;
+
+  @include mq(xl) {
+    padding-top: 34px;
+  }
+}
+
+.p-about__inner {
+  padding-inline: 20px;
+  max-width: 375px;
+  margin-inline: auto;
+
+  @include mq(sm) {
+    max-width: 500px;
+  }
+
+  @include mq(lg) {
+    max-width: 640px;
+  }
+
+  @include mq(xl) {
+    max-width: 908px;
+    padding-inline: 30px;
+  }
+}
+
+
+.p-about__contents {
+  position: relative;
+  padding: 40px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: $white;
+  border-radius: 24px;
+  gap: 24px;
+  z-index: 1;
+
+  @include mq(lg) {
+    border-radius: 44px;
+    gap: 40px;
+  }
+
+  @include mq(xl) {
+    max-width: 848px;
+    gap: 33px;
+  }
+
+  &::after {
+    position: absolute;
+    content: "";
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 36px;
+    background-color: $blue-gray;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+    @include mq(lg) {
+      width: 140px;
+      height: 50px;
+    }
+  }
+}
+
+.p-about__contents-image {
+  position: absolute;
+  width: 85px;
+  height: 60px;
+
+  @include mq(lg) {
+    width: 149px;
+    height: 100px;
+  }
+}
+
+.p-about__contents-image:nth-of-type(1) {
+  top: 34px;
+  right: calc(50% + 49px);
+
+  @include mq(lg) {
+    top: 40px;
+    left: auto;
+    right: calc(50% + 191px);
+  }
+}
+
+.p-about__contents-image:nth-of-type(2) {
+  top: 32px;
+  left: calc(50% + 61px);
+
+  @include mq(lg) {
+    top: 48px;
+    right: auto;
+    left: calc(50% + 192px);
+  }
+}
+
+.p-about__heading {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+
+  @include mq(sm) {
+    font-size: 16px;
+  }
+}
+
+.p-about__text-wrap {
+  height: 304px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include mq(lg) {
+    height: 338px;
+  }
+}
+
+.p-about__text {
+  text-align: center;
+
+  @include mq(lg) {
+    font-size: 16px;
+  }
+}
+
+.p-about__text-bottom {
+  padding-block: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 2px dashed $main-color;
+
+  @include mq(lg) {
+    font-size: 20px;
+  }
+
+  @include mq(xl) {
+    padding-block: 10px;
+  }
+}
+
+// .p-about__button {
+// }
+
+/* --------背景画像のコンテナ----------- */
+.p-about__bg-container {
+  position: relative;
+}
+
+.p-about__bg-diagonalline {
+  top: -830px;
+  right: calc(50% + 290px);
+  width: 250px;
+  height: 250px;
+  border-radius: 24px;
+  overflow: hidden;
+
+  @include mq(xl) {
+    top: -850px;
+    right: calc(50% + 526px);
+  }
+}
+
+.p-about__bg-pawpads {
+  top: -720px;
+  left: calc(50% + 133px);
+  width: 54px;
+  height: 120px;
+
+  @include mq(sm) {
+    left: calc(50% + 205px);
+  }
+
+  @include mq(lg) {
+    top: -870px;
+    left: calc(50% + 310px);
+    width: 70px;
+    height: 220px;
+  }
+
+  @include mq(xl) {
+    top: -910px;
+    left: calc(50% + 490px);
+    width: 100px;
+  }
+}
+
+.p-about__bg-left {
+  top: -314px;
+  right: calc(50% + 128px);
+  width: 200px;
+  height: 200px;
+
+  @include mq(sm) {
+    top: -375px;
+    right: calc(50% + 180px);
+  }
+
+  @include mq(lg) {
+    top: -756px;
+    right: calc(50% + 360px);
+    width: 480px;
+    height: 480px;
+    z-index: 2;
+  }
+
+  @include mq(xl) {
+    right: calc(50% + 614px);
+  }
+
+}
+
+.p-about__bg-right {
+  top: -435px;
+  left: calc(50% + 128px);
+  width: 200px;
+  height: 200px;
+
+  @include mq(sm) {
+    left: calc(50% + 180px);
+    top: -485px;
+  }
+
+  @include mq(lg) {
+    top: -756px;
+    left: calc(50% + 360px);
+    width: 480px;
+    height: 480px;
+  }
+
+  @include mq(xl) {
+    left: calc(50% + 560px);
+  }
+}
+
+.p-about__bg-wavyline {
+  top: -200px;
+  left: calc(50% + 210px);
+  width: 874px;
+  height: 45px;
+
+  @include mq(xl) {
+    top: -223px;
+    left: calc(50% + 447px);
+  }
+}
+
+.p-about__bg-goods1 {
+  top: 12px;
+  left: calc(50% + 118px);
+  width: 48px;
+
+  @include mq(sm) {
+    top: -22px;
+    left: calc(50% + 280px);
+    width: 80px;
+  }
+
+  @include mq(lg) {
+    top: -200px;
+    left: calc(50% + 310px);
+    width: 101px;
+  }
+
+  @include mq(xl) {
+    top: -228px;
+    left: calc(50% + 505px);
+  }
+}
+
+.p-about__bg-goods2 {
+  top: 53px;
+  left: calc(50% - 3px);
+  width: 133px;
+
+  @include mq(sm) {
+    top: 20px;
+    left: calc(50% + 97px);
+    width: 200px;
+  }
+
+  @include mq(lg) {
+    top: 0;
+    left: calc(50% + 117px);
+    width: 308px;
+  }
+  
+  @include mq(xl) {
+    top: -73px;
+    left: calc(50% + 374px);
+  }
+}
+
+.p-about__bg-sloop {
+  top: 0;
+  left: 0;
+  width: 138px;
+
+  @include mq(sm) {
+    width: 200px;
+    top: -95px;
+  }
+
+  @include mq(lg) {
+    width: 427px;
+    top: -520px;
+    left: -128px;
+    // right: calc(50% + 160px);
+  }
+
+  @include mq(xl) {
+    top: -509px;
+    left: -103px;
+    right: 0;
+    // right: calc(50% + 432px);
+  }
+}
+
+/* ------------------------- */
+
+.p-about__bottom {
+  margin-top: 139px;
+
+  @include mq(lg) {
+    margin-top: 167px;
+  }
+}
+
+.p-about__decoration-english {
+  position: relative;
+  display: block;
+  z-index: 2;
+  width: 354.642px;
+  max-width: 100%;
+  margin-inline: auto;
+
+  @include mq(lg) {
+    width: 770px;
+  }
+
+  @include mq(xl) {
+    width: 890.6px;
+  }
+
+
+  img {
+    width: 100%;
+  }
+
+}
+
+/* Swiper */
+.p-about__slider {
+  position: relative;
+  z-index: 2;
+
+  @include mq(lg) {
+    margin-top: -5px;
+  }
+}
+
+
+.p-about__slider-wrapper {
+  transition-timing-function: linear;
+}
+
+.p-about__slide {
+  width: 100px;
+
+  @include mq(lg) {
+    width: 200px;
+  }
+}
+
+.p-about__slide-image {
+  max-width: 100%;
+  height: auto;
+}

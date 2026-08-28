@@ -1,0 +1,269 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixin" as *;
+
+.l-footer {
+    padding-top: 40px;
+
+    @include mq(lg) {
+        padding-top: 120px;
+    }
+}
+
+.l-footer__inner {
+    padding-inline: 20px;
+
+    @include mq(lg) {
+        padding-inline: 30px;
+    }
+}
+
+
+/*--------------------------------------------------
+    SNSのリンク
+---------------------------------------------------*/
+
+.l-sns-link__title {
+    display: block;
+    font-size: 20px;
+    font-weight: 400;
+    font-family: $font-secondary-en;
+    line-height: 1.25;
+    text-align: center;
+
+    @include mq(lg) {
+        font-size: 24px;
+    }
+
+    &::before {
+        content: "\\ ";
+    }
+
+    &::after {
+        content: " /";
+    }
+}
+
+.l-sns-link__nav {
+    display: flex;
+    margin-top: 24px;
+    justify-content: center;
+    gap: 40px;
+}
+
+.l-sns-link__button{
+    width: 32px;
+    height: 32px;
+
+    @include mq(lg) {
+        width: 40px;
+        height: 40px;
+    }
+}
+/*--------------------------------------------------
+
+---------------------------------------------------*/
+
+.l-footer__decoration-english {
+    display: block;
+    margin-top: 15px;
+    margin-inline: auto;
+    max-width: 328px;
+
+    @include mq(lg) {
+        margin-top: 40px;
+        max-width: 755px;
+    }
+
+    img {
+        width: 100%;
+    }
+}
+
+.l-footer__address {
+    margin-top: -3px;
+}
+/*--------------------------------------------------
+    googleマップと住所
+---------------------------------------------------*/
+.l-address {
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: $white;
+
+    @include mq(lg) {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+    }
+}
+
+.l-address__map {
+    @include mq(lg) {
+        width: 50%;
+    }
+    iframe {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 335 / 271;
+        border: 0;
+
+        @include mq(lg) {
+            aspect-ratio: 512 / 400;
+        }
+    }
+}
+
+.l-address__body {
+    padding-top: 22px;
+    padding-left: 27.5px;
+    padding-right: 27.5px;
+    padding-bottom: 30px;
+    margin-inline: auto;
+    width: fit-content;
+
+    @include mq(lg) {
+        padding: 10px;
+    }
+}
+
+.l-address__logo {
+    margin-inline: auto;
+    width: 153px;
+    height: 20px;
+
+    @include mq(lg) {
+        margin: 0;
+        width: 183px;
+        height: 24px;
+    }
+}
+
+.l-address__info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 30px;
+
+    @include mq(lg) {
+        gap: 12px;
+        margin-top: 26px;
+    }
+}
+
+.l-address__info-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    @include mq(lg) {
+        gap: 40px;
+    }
+}
+
+.l-address__info-term {
+    position: relative;
+    padding-left: 16px;
+    min-width: 64px;
+    font-weight: 700;
+
+    @include mq(lg) {
+        width: 80px;
+        font-size: 16px;
+    }
+
+    &::before {
+        position: absolute;
+        content: "";
+        top: 50%;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: $main-color;
+        transform: translateY(-50%);
+    }
+}
+
+.l-address__info-description {
+    @include mq(lg) {
+        font-size: 16px;
+    }
+}
+/*--------------------------------------------------
+
+---------------------------------------------------*/
+
+.l-footer__pagetop {
+    margin-top: 24px;
+    text-align: center;
+
+    @include mq(lg) {
+        position: fixed;
+        right: 40px;
+        bottom: 40px;
+        z-index: 10;
+    }
+}
+
+.l-footer__pagetop-button {
+    width: 75px;
+    height: 78px;
+    cursor: pointer;
+    transition: filter 0.3s;
+
+    @include mq(lg) {
+        width: 100px;
+        height: 104px;
+    }
+
+    &:hover {
+        filter: brightness(0.9);
+    }
+}
+
+.l-footer__bottom {
+    position: relative;
+    margin-top: 24px;
+    padding-top: 45.7px;
+
+    @include mq(lg) {
+        margin-top: 120px;
+        padding-top: 120px;
+    }
+
+    &::before {
+        position: absolute;
+        content: "";
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 45.7px;
+        background-image: url(../../../img/sp/wave-top-sp.svg),
+        linear-gradient(to bottom, transparent 13px, $dark-blue 13px);
+        background-repeat: repeat-x;
+        background-position: left -6px center;
+        background-size: contain;
+
+        @include mq(lg) {
+            height: 120px;
+            background-image: url(../../../img/wave-top-pc.svg),
+            linear-gradient(to bottom, transparent 33px, $dark-blue 33px);
+            background-position: left -3px center;
+        }
+    }
+}
+
+.l-footer__copyright {
+    display: block;
+    padding-bottom: 24px;
+    font-size: 10px;
+    text-align: center;
+    color: $text-color-secondary;
+    background-color: $dark-blue;
+
+    @include mq(lg) {
+        font-size: 14px;
+        padding-bottom: 32px;
+    }
+}

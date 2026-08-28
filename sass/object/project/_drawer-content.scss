@@ -1,0 +1,41 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.p-drawer-content {
+    display: none;
+    position: fixed;
+    padding-top: 82px;
+    padding-bottom: 82px;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    height: calc(100svh - 64px);
+    background-color: $white;
+    z-index: 20;
+    overflow-y: auto;
+}
+
+.p-drawer-content__menu {
+    margin: auto;
+    width: fit-content;
+    text-align: center;
+}
+
+.p-drawer-content__items {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.p-drawer-content__item {
+
+}
+
+.p-drawer-content__link {
+    display: block;
+    font-size: 14px;
+}
+
+.p-drawer-content__button {
+    margin-top: 38px;
+}

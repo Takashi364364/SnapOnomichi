@@ -1,0 +1,58 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.c-button {
+  display: inline-block;
+  padding: 4px 22px 4px 22px;
+  text-align: center;
+  border-radius: 40px;
+  border: 2px solid $blown;
+  background: $white;
+  box-shadow: 0 4px 0 0 $blown;
+  transition: background-color 0.3s;
+
+  @include mq(lg) {
+    padding: 4px 22px 6px 22px;
+  }
+
+  &:hover {
+    background-color: $yellow;
+  }
+}
+
+.c-button--small {
+  padding: 2px 22px 4px 22px;
+  font-size: 14px;
+  font-weight: 700;
+
+  @include mq(lg) {
+    padding: 4px 22px 6px 22px;
+
+    font-size: 16px;
+    border-width: 2px;
+  }
+}
+
+.c-button--md-small {
+  padding: 2px 22px 4px 22px;
+  font-size: 14px;
+  font-weight: 700;
+
+  @include mq(lg) {
+    padding: 4px 22px 6px 22px;
+
+    border-width: 2px;
+  }
+}
+
+.c-button--large {
+  padding: 4px 22px 6px 22px;
+  font-size: 16px;
+  font-weight: 700;
+
+  @include mq(lg) {
+    padding: 8px 37px 10px 37px;
+    font-size: 20px;
+    border-width: 3px;
+  }
+}

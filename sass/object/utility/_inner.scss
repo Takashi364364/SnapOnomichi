@@ -1,0 +1,22 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.u-inner {
+  margin-inline: auto;
+  max-width: 640px;
+
+  // @include mq(sm) {
+  //   max-width: 948px;
+  // }
+
+  @include mq(lg) {
+    max-width: 1084px;
+  }
+
+}
+
+.u-inner--narrow {
+  @include mq(lg) {
+    max-width: 908px;
+  }
+}

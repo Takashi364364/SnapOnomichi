@@ -1,0 +1,28 @@
+// フォント
+$font-primary-jp: "Noto Sans JP", sans-serif;
+$font-secondary-jp: "Kiwi Maru", serif;
+$font-primary-en: "Courgette", cursive;
+$font-secondary-en: "Josefin Sans", sans-serif;
+
+// カラー
+$text-color-primary: #4a3636;
+$text-color-secondary: #ffffff;
+$main-color: #9ed0e0;
+$dark-blue: #67b0c7;
+$blue-gray: #cce1e4;
+$light-blue: #e9f6f8;
+$red: #ce2073;
+$pink: #fff0f7;
+$yellow: #ffee56;
+$blown: #4a3636;
+$dark-gray: #ccc;
+$gray: #f5f5f5;
+$white: #ffffff;
+
+// ブレイクポイント
+$breakpoints: (
+  sm: "screen and (min-width: 600px)",
+  md: "screen and (min-width: 768px)",
+  lg: "screen and (min-width: 900px)",
+  xl: "screen and (min-width: 1200px)",
+);

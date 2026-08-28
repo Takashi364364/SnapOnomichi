@@ -1,0 +1,333 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.p-how-to-enter {
+    margin-top: 64px;
+
+    @include mq(lg) {
+        margin-top: 118px;
+    }
+}
+
+.p-how-to-enter__inner {
+    padding-inline: 20px;
+
+    @include mq(lg) {
+        padding-inline: 26px;
+    }
+
+    @include mq(xl) {
+        padding-inline: 36px;
+    }
+}
+
+/* --------背景画像のコンテナ----------- */
+
+.p-how-to-enter__bg-container {
+    position: relative;
+}
+
+.p-how-to-enter__bg-map {
+    top: 0;
+    right: calc(50% + 40px);
+    width: 149px;
+    height: 223px;
+
+    @include mq(lg) {
+        width: 460px;
+        height: 689px;
+    }
+
+    @include mq(xl) {
+        top: -60px;
+        right: calc(50% + 258px);
+    }
+}
+
+.p-how-to-enter__bg-cats {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 58px);
+
+    @include mq(lg) {
+        top: -28px;
+        left: calc(50% + 180px);
+    }
+
+    @include mq(xl) {
+        top: -25px;
+        left: calc(50% + 287px);
+    }
+}
+
+.p-how-to-enter__bg-cat {
+    position: relative;
+    width: 160px;
+    height: 85px;
+
+    @include mq(lg) {
+        width: 364px;
+        height: 191px;
+    }
+}
+
+.p-how-to-enter__bg-cat--brown {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 105px;
+    height: 63px;
+
+    @include mq(lg) {
+        width: 238px;
+        height: 141px;
+    }
+}
+
+.p-how-to-enter__bg-cat--black {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 94px;
+    height: 80px;
+
+    @include mq(lg) {
+        width: 214px;
+        height: 181px;
+    }
+}
+
+.p-how-to-enter__bg-pawpads {
+    width: 55px;
+    height: 120px;
+
+    @include mq(lg) {
+        width: 70px;
+        height: 220px;
+    }
+    @include mq(xl) {
+        width: 100px;
+    }
+
+    &:nth-of-type(3) {
+        top: 73px;
+        left: calc(50% + 112px);
+        @include mq(lg) {
+            top: 150px;
+            left: auto;
+            right: 0;
+        }
+    }
+
+    &:nth-of-type(4) {
+        top: 550px;
+        right: calc(50% + 113px);
+        transform: scale(-1, -1);
+
+        @include mq(lg) {
+            top: 580px;
+            left: 0;
+            right: auto;
+        }
+    }
+
+    &:nth-of-type(5) {
+        top: 880px;
+        left: calc(50% + 112px);
+        transform: scale(1, -1);
+
+        @include mq(lg) {
+            display: none;
+        }
+    }
+}
+
+/* ----------------------------------- */
+
+.p-how-to-enter__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    margin-top: 31px;
+
+    @include mq(lg) {
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 42px;
+        gap: 7px;
+    }
+
+    @include mq(xl) {
+        gap: 32px;
+    }
+
+}
+
+.p-how-to-enter__step {
+
+    @include mq(lg) {
+        width: 290px;
+    }
+
+    @include mq(xl) {
+        width: 320px;
+    }
+
+    &:first-of-type,
+    &:nth-of-type(2) {
+        position: relative;
+    }
+
+    &:nth-of-type(2) {
+
+        @include mq(lg) {
+            margin-top: 50px;
+        }
+
+        @include mq(xl) {
+            margin-top: 69px;
+        }
+    }
+
+    &:first-of-type::after,
+    &:nth-of-type(2)::after {
+        position: absolute;
+        content: "";
+        top: calc(100% + 16px);
+        left: 50%;
+        width: 7px;
+        height: 34px;
+        background-image: url(../../../img/sp/how-to-enter_step-line-sp.png);
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: contain;
+        transform: translateX(-50%);
+
+        @include mq(lg) {
+            left: auto;
+            width: 80px;
+            height: 20px;
+            background-image: url(../../../img/how-to-enter_step-line-pc.png);
+            transform: initial;
+        }
+
+        @include mq(xl) {
+            width: 113px;
+            height: 24px;
+        }
+    }
+
+    &:first-of-type::after {
+
+        @include mq(lg) {
+            top: 142px;
+            right: -40px;
+        }
+        @include mq(xl) {
+            top: 204px;
+            right: -49px;
+        }
+    }
+
+    &:nth-of-type(2)::after {
+        @include mq(lg) {
+            top: 98px;
+            right: -40px;
+        }
+
+        @include mq(xl) {
+            top: 136px;
+            right: -57px;
+        }
+    }
+
+}
+
+.p-how-to-enter__step-box {
+    text-align: center;
+}
+
+.p-how-to-enter__image {
+    width: 196px;
+    margin-inline: auto;
+
+    @include mq(lg) {
+        width: 244px;
+    }
+
+    @include mq(xl) {
+        width: 280px;
+    }
+}
+
+.p-how-to-enter__heading {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 700;
+
+    @include mq(lg) {
+        margin-top: 24px;
+        font-size: 20px;
+    }
+
+    @include mq(xl) {
+        font-size: 20px;
+    }
+}
+
+.p-how-to-enter__text {
+    margin-top: 15px;
+
+    @include mq(lg) {
+        font-size: 14px;
+    }
+
+    @include mq(xl) {
+        font-size: 16px;
+    }
+}
+
+.p-how-to-enter__follow{
+    margin-top: 16px;
+
+    @include mq(lg) {
+        margin-top: 18px;
+    }
+}
+
+.p-how-to-enter__follow-button {
+    display: inline-block;
+    position: relative;
+    padding: 8px 12px 8px 40px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    background-color: $white;
+
+    @include mq(lg) {
+        font-size: 16px;
+    }
+
+    &::before {
+        position: absolute;
+        content: "";
+        top: 50%;
+        transform: translateY(-50%);
+        left: 12px;
+        width: 20px;
+        height: 20px;
+        background-image: url(../../../img/how-to-enter_icon-instagram.svg);
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: contain;
+    }
+}
+
+.p-how-to-enter__button {
+    margin-top: 17px;
+    text-align: center;
+
+    @include mq(lg) {
+        margin-top: 50px;
+    }
+}

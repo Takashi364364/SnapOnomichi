@@ -1,0 +1,136 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.p-entry-requirements {
+    padding-top: 30px;
+
+    @include mq(lg) {
+        padding-top: 120px;
+    }
+}
+
+.p-entry-requirements__inner {
+    padding-inline: 20px;
+
+    @include mq(lg) {
+        padding-inline: 30px;
+    }
+}
+
+.p-entry-requirements__contents {
+    padding-top: 15px;
+    padding-inline: 15.5px;
+    padding-bottom: 16px;
+    background-color: rgba(255, 255, 255, 0.50);
+    border: 8px solid $white;
+
+    @include mq(lg) {
+        padding-top: 32px;
+        padding-inline: 48px;
+        padding-bottom: 32px;
+    }
+
+}
+
+.p-entry-requirements__table {
+    padding-top: 24px;
+    padding-bottom: 16px;
+
+    @include mq(lg) {
+        padding-top: 40px;
+        padding-bottom: 12px;
+    }
+}
+
+.p-entry-table {
+    border-collapse: collapse;
+}
+
+.p-entry-table__row {
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid $dark-gray;
+    gap: 8px;
+
+    @include mq(lg) {
+        padding-left: 16px;
+        padding-bottom: 12px;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    &:first-child {
+        padding-top: 0;
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+        border: none;
+    }
+}
+
+.p-entry-table__header {
+    position: relative;
+    display: flex;
+    padding-left: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    height: 100%;
+
+    @include mq(lg) {
+        width: 128px;
+        flex-grow: 1;
+        font-size: 16px;
+    }
+
+    &::before {
+        position: absolute;
+        content: "";
+        display: block;
+        top: 50%;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background-color: $main-color;
+        border-radius: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+.p-entry-table__data {
+    @include mq(lg) {
+        width: calc(100% - 224px);
+        font-size: 16px;
+    }
+}
+
+.p-entry-table__list {
+    position: relative;
+    padding-left: 1.5em;
+    line-height: 19px;
+
+    @include mq(lg) {
+        line-height: 26px;
+    }
+
+    &::before {
+        position: absolute;
+        content: "・";
+        top: 0.1em;
+        left: 0.2em;
+    }
+}
+
+.p-entry-requirements__background {
+    display: block;
+    margin-top: 32px;
+    img {
+        width: 100%;
+    }
+
+    @include mq(lg) {
+        margin-top: 120px;
+    }
+}

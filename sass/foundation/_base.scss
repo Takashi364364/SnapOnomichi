@@ -1,0 +1,18 @@
+@use "../foundation/variables" as *;
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: $font-primary-jp;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: $text-color-primary;
+  background: $light-blue;
+}
+
+button {
+  color: $text-color-primary;
+}

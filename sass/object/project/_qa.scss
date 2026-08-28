@@ -1,0 +1,173 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.p-qa {
+    padding-top: 40px;
+
+    @include mq(lg) {
+        padding-top: 120px;
+    }
+}
+
+.p-qa__inner {
+    padding-inline: 20px;
+
+    @include mq(lg) {
+        padding-inline: 30px;
+        margin-inline: auto;
+    }
+}
+
+.p-qa__boxes {
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include mq(lg) {
+        padding-top: 40px;
+        gap: 24px;
+    }
+}
+
+.p-qa-box {
+    border: 2px solid $blown;
+    border-radius: 12px;
+    background-color: $white;
+    overflow: hidden;
+
+    @include mq(lg) {
+        border-radius: 16px;
+    }
+
+    &:first-child .p-qa-box__body {
+        display: block;
+    }
+}
+
+.p-qa-box__heading {
+    padding: 10px 14px; //p-qa-boxのborder分を2px引く
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+
+    @include mq(lg) {
+        padding-top: 20.5px;
+        padding-inline: 22px;
+        padding-bottom: 19.5px;
+        gap: 16px;
+    }
+
+    &.is-open {
+        @include mq(lg) {
+            padding-bottom: 21.5px;
+        }
+    }
+}
+
+.p-qa-box__heading-icon,
+.p-qa-box__answer-icon {
+    font-size: 24px;
+    font-family: $font-secondary-en;
+    color: $main-color;
+    line-height: 1.25;
+
+    @include mq(lg) {
+        font-size: 32px;
+    }
+}
+
+
+.p-qa-box__heading-text {
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    flex-grow: 1;
+
+    @include mq(lg) {
+        font-size: 20px;
+    }
+}
+
+.p-qa-box__heading-toggle {
+    position: relative;
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: $main-color;
+
+    @include mq(lg) {
+        width: 48px;
+        height: 48px;
+    }
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 10px;
+        height: 2px;
+        background-color: $white;
+        border-radius: 50px;
+        transform: translate(-50%, -50%);
+        transition: transform 0.3s ease;
+
+        @include mq(lg) {
+            width: 19px;
+            height: 3px;
+        }
+    }
+
+    &::before {
+        transform: translate(-50%, -50%) rotate(90deg);
+
+    }
+}
+
+.p-qa-box__heading {
+    &.is-open {
+        .p-qa-box__heading-toggle {
+            &::before {
+                transform: translate(-50%, -50%);
+            }
+        }
+    }
+}
+
+
+.p-qa-box__body {
+    display: none;
+    padding-top: 16px;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-bottom: 14px;
+    background-color: $gray;
+
+    @include mq(lg) {
+        padding-top: 24px;
+        padding-left: 22px;
+        padding-right: 22px;
+        padding-bottom: 22px;
+    }
+}
+
+
+
+.p-qa-box__answer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.p-qa-box__answer-text {
+    font-size: 14px;
+    text-align: left;
+
+    @include mq(lg) {
+        font-size: 16px;
+    }
+}

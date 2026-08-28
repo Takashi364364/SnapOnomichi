@@ -1,0 +1,99 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.c-decoration-smart-phone {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: 200px;
+  z-index: 2;
+  @include mq(lg) {
+    top: 33px;
+    width: 250px;
+  }
+}
+
+.c-decoration-smart-phone__image {
+  position: relative;
+}
+
+.c-decoration-smart-phone__wrap {
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  background: $white;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 12.8px;
+
+  @include mq(lg) {
+    top: 44.5%;
+    width: calc(100% - 50px);
+    border-radius: 16px;
+  }
+}
+
+.c-decoration-smart-phone__heading {
+  padding: 6.4px 9.6px;
+  background: linear-gradient(
+    265deg,
+    #ac3790 -3.52%,
+    #d65a5c 44.94%,
+    #f4c06d 92.38%
+  );
+  color: $text-color-secondary;
+  font-size: 12.8px;
+  font-weight: 700;
+  text-align: center;
+
+  @include mq(lg) {
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+}
+
+.c-decoration-smart-phone__body {
+  padding-top: 11.8px;
+  padding-bottom: 19.2px;
+
+  @include mq(lg) {
+    padding-top: 15px;
+    padding-bottom: 20px;
+  }
+}
+
+.c-decoration-smart-phone__heading--sub {
+  text-align: center;
+  span {
+    display: inline-block;
+    padding-bottom: 1px;
+    border-bottom: 2.4px solid #ce2073;
+
+    @include mq(lg) {
+      font-size: 14px;
+      border-bottom-width: 3px;
+    }
+  }
+}
+
+.c-decoration-smart-phone__text {
+  margin-top: 3.2px;
+  font-weight: 700;
+
+  @include mq(lg) {
+    font-size: 16px;
+  }
+}
+
+.c-decoration-smart-phone__button {
+  display: block;
+  margin-top: 12.8px;
+
+  @include mq(lg) {
+    margin-top: 16px;
+    padding-bottom: 4px;
+  }
+}

@@ -1,0 +1,16 @@
+@use "../../foundation/mixin" as *;
+.u-hidden-pc {
+    display: block;
+
+    @include mq(lg) {
+        display: none;
+    }
+}
+
+.u-hidden-sp {
+    display: none;
+
+    @include mq(lg) {
+        display: block;
+    }
+}

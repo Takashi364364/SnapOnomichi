@@ -1,0 +1,340 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.p-contact {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    background-color: $white;
+
+    @include mq(lg) {
+        padding-top: 120px;
+        padding-bottom: 116px;
+    }
+}
+
+.p-contact__inner {
+    padding-inline: 20px;
+
+    @include mq(lg) {
+        padding-inline: 30px;
+    }
+}
+
+.p-contact__text {
+    margin-top: 24px;
+    text-align: center;
+
+    @include mq(lg) {
+        margin-top: 32px;
+        font-size: 16px;
+    }
+}
+
+.p-contact__form {
+    margin-top: 23px;
+
+    @include mq(lg) {
+        margin-top: 40px;
+    }
+}
+
+.p-contact__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/*--------------------------------------------------
+    コンタクトフォーム
+---------------------------------------------------*/
+.p-form-field {
+    @include mq(lg) {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+    }
+
+    &:nth-of-type(5) {
+        @include mq(lg) {
+            align-items: flex-start;
+        }
+    }
+}
+
+.p-form-field__heading {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    @include mq(lg) {
+        width: 180px;
+    }
+}
+
+.p-form-field__label {
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    @include mq(lg) {
+        font-size: 16px;
+    }
+}
+
+.p-form-field__tag {
+    display: inline-block;
+    padding: 4px 8px;
+    font-weight: 700;
+    border-radius: 4px;
+    color: $text-color-secondary;
+    background-color: $red;
+}
+
+.p-form-field__item {
+    margin-top: 8px;
+
+    @include mq(lg) {
+        margin-top: 0;
+        width: calc(100% - 180px - 40px);
+    }
+}
+
+.p-form-text,
+.p-form-textarea {
+    padding: 14.5px 15px;
+    width: 100%;
+    height: 56px;
+    font-size: 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: $gray;
+
+    @include mq(lg) {
+        font-size: 16px;
+    }
+
+    &::placeholder {
+        color: $dark-gray;
+    }
+
+    &:focus {
+        background-color: $light-blue;
+        border-color: $main-color;
+        outline: none;
+    }
+
+    &.is-error {
+        background-color: $pink;
+        border-color: $red;
+    }
+}
+
+.p-form-textarea {
+    height: 160px;
+}
+
+.p-form-select {
+    padding: 14.5px 15px;
+    width: 100%;
+    height: 56px;
+    font-size: 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    appearance: none;
+    cursor: pointer;
+    background-image: url(../../../img/icon-form-arrow.svg),
+    linear-gradient(to left, $main-color 52px, $gray 52px) ;
+    background-repeat: no-repeat, no-repeat;
+    background-position: center right 18.65px, center center;
+    background-size: 14.9px 8.78px, cover;
+
+    @include mq(lg) {
+        font-size: 16px;
+    }
+
+    &:focus {
+        border-color: $main-color;
+        outline: none;
+    }
+
+    &.is-error {
+        background-image: url(../../../img/icon-form-arrow.svg),
+        linear-gradient(to left, $red 52px, $pink 52px) ;
+        border-color: $red;
+    }
+}
+
+.p-form-field__radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+
+    @include mq(lg) {
+        padding-left: 2px;
+        height: 56px;
+    }
+}
+
+// .p-form-radio {
+
+// }
+
+.p-form-radio__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+
+    &:focus + .p-form-radio__text::before{
+        border: 1px solid $main-color;
+    }
+
+    &:checked + .p-form-radio__text::after {
+        opacity: 1;
+    }
+}
+
+.p-form-radio__text {
+    position: relative;
+    padding-left: 32px;
+    font-size: 14px;
+
+    @include mq(lg) {
+        font-size: 16px;
+    }
+
+    &::before,
+    &::after {
+        position: absolute;
+        content: "";
+        top: 50%;
+        border-radius: 50%;
+        transform: translateY(-50%);
+    }
+
+    &::before {
+        left: 0;
+        width: 24px;
+        height: 24px;
+        background-color: $gray;
+        border: 1px solid transparent;
+    }
+
+    &::after {
+        left: 6px;
+        width: 12px;
+        height: 12px;
+        background-color: $main-color;
+        opacity: 0;
+    }
+}
+
+/*--------------------------------------------------
+
+---------------------------------------------------*/
+
+.p-contact__privacy {
+    margin-top: 24px;
+    text-align: center;
+
+    @include mq(lg) {
+        margin-top: 40px;
+    }
+}
+/*--------------------------------------------------
+    プライバシーポリシーのチェックボックスとフォーム
+---------------------------------------------------*/
+.p-form__checkbox {
+    cursor: pointer;
+}
+
+.p-form__checkbox-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+
+    &:focus + .p-form__checkbox-text::before {
+        border: 1px solid $main-color;
+    }
+
+    &:checked + .p-form__checkbox-text::after {
+        opacity: 1;
+    }
+
+    &.is-error + .p-form__checkbox-text::before {
+        background-color: $pink;
+        border: 1px solid $red;
+    }
+}
+
+.p-form__checkbox-text {
+    position: relative;
+    padding-left: 36px;
+    font-size: 14px;
+
+    @include mq(lg) {
+        font-size: 16px;
+    }
+
+    &::before,
+    &::after {
+        position: absolute;
+        content: "";
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+    }
+
+    &::before {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        background-color: $gray;
+    }
+
+    &::after {
+        left: 5px;
+        width: 14px;
+        height: 9px;
+        background-image: url(../../../img/icon-checkbox-checked.svg);
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: contain;
+        opacity: 0;
+    }
+}
+/*--------------------------------------------------
+
+---------------------------------------------------*/
+
+.p-contact__button {
+    margin-top: 27px;
+    padding-bottom: 5px;
+    text-align: center;
+
+    @include mq(lg) {
+        margin-top: 40px;
+    }
+}
+
+.p-contact__button-submit {
+    font-size: 16px;
+    font-weight: 700;
+
+    @include mq(lg) {
+        padding: 4px 38px 6px 38px;
+    }
+}

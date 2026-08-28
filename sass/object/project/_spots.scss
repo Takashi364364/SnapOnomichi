@@ -1,0 +1,317 @@
+@use "../../foundation/variables" as *;
+@use "../../foundation/mixin" as *;
+
+.p-spots {
+    position: relative;
+    padding-top: 46.7px;
+    padding-bottom: 45.7px;
+    margin-top: -45.7px;
+
+    @include mq(lg) {
+        padding-top: 120px; // before分のネガティブマージンを考慮
+        padding-bottom: 120px; // after分のネガティブマージンを考慮
+        margin-top: -120px; // before分のネガティブマージンを考慮
+    }
+
+    &::before,
+    &::after {
+        position: absolute;
+        content: "";
+        left: 0;
+        width: 100%;
+        background-color: transparent;
+        background-repeat: repeat-x;
+        background-size: contain;
+        background-position: left -3px center;
+
+    }
+
+    &::before {
+        top: 1px;
+        height: 46.7px;
+        background-image: url(../../img/sp/wave-top-sp.svg),
+        linear-gradient(to bottom, transparent 13px, $dark-blue 13px);
+
+        @include mq(lg) {
+            height: 120px;
+            background-image: url(../../img/wave-top-pc.svg),
+            linear-gradient(to bottom, transparent 33px, $dark-blue 33px);
+        }
+    }
+
+    &::after {
+        bottom: 0;
+        height: 46px;
+        background-image: url(../../img/sp/wave-bottom-sp.svg),
+        linear-gradient(to top, transparent 13px, $dark-blue 13px);
+
+        @include mq(lg) {
+            height: 120px;
+            background-image: url(../../img/wave-bottom-pc.svg),
+            linear-gradient(to top, transparent 33px, $dark-blue 33px);
+        }
+    }
+}
+
+.p-spots__contents {
+    background-color: $dark-blue;
+
+    @include mq(lg) {
+        display: flex;
+        padding-left: 20px;
+    }
+
+    @include mq(xl) {
+        padding-left: calc(50% - 512px);
+    }
+}
+
+.p-spots__heading {
+    text-align: center;
+}
+
+.p-spots__title {
+    position: relative;
+    display: inline-block;
+    padding-left: 36px;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.25;
+    font-family: $font-secondary-jp;
+    color: $text-color-secondary;
+
+    @include mq(lg) {
+        padding-top: 72px;
+        padding-left: 3px;
+        padding-right: 3px;
+        font-size: 40px;
+        letter-spacing: 0.25em;
+        writing-mode: vertical-lr;
+    }
+
+    &::before {
+        position: absolute;
+        content: "";
+        top: 50%;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        background-image: url(../../../img/spots_icon-star.svg);
+        background-color: transparent;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center center;
+        transform: translateY(-50%);
+
+        @include mq(lg) {
+            top: 0;
+            left: 50%;
+            width: 56px;
+            height: 56px;
+            transform: translateX(-50%);
+        }
+    }
+}
+
+.p-spots__slider {
+    margin-top: 24px;
+
+    @include mq(lg) {
+        margin-top: 0;
+        margin-left: 32px;
+        min-width: 0;
+    }
+}
+
+
+/*-------------------
+    スライダーカード
+--------------------*/
+.p-spots-swiper__slide {
+    width: 240px;
+    height: 402px;
+
+    @include mq(lg) {
+        width: 344px;
+        height: 542px;
+    }
+}
+
+
+.p-spots-card {
+    padding-inline: 24px;
+    padding-bottom: 31px;
+    height: 100%;
+    background-color: $white;
+    border-radius: 12px;
+    overflow: hidden;
+
+    @include mq(lg) {
+        padding-inline: 32px;
+        padding-bottom: 40px;
+        border-radius: 24px;
+    }
+}
+
+.p-spots-card__image {
+    display: block;
+    width: calc(100% + 48px); // 左右のパディングを考慮した幅
+    margin-left: -24px; // 左右のパディングを考慮したマージン
+
+    @include mq(lg) {
+        width: calc(100% + 64px);
+        margin-left: -32px;
+    }
+}
+
+.p-spots-card__heading {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+
+    @include mq(lg) {
+        margin-top: 25px;
+        font-size: 20px;
+    }
+}
+
+.p-spots-card__text {
+    margin-top: 16px;
+
+    @include mq(lg) {
+        margin-top: 25px;
+        font-size: 16px;
+    }
+}
+
+/*-------------------
+
+--------------------*/
+
+
+.p-spots__inner {
+    padding-bottom: 20px;
+    background-color: $dark-blue;
+
+    @include mq(lg) {
+        padding-bottom: 2px;
+    }
+}
+
+.p-spots__paginationContainer {
+    display: none;
+    @include mq(lg) {
+        position: relative;
+        display: flex;
+        margin-inline: auto;
+        max-width: 700px;
+        top: -33px;
+        justify-content: space-between;
+    }
+
+    @include mq(xl) {
+        max-width: 944px;
+    }
+}
+
+.p-spots-swiper__prev {
+    background-image: url(../../../img/spots-swiper_arrow-prev.svg);
+}
+
+.p-spots-swiper__next {
+    background-image: url(../../../img/spots-swiper_arrow-next.svg);
+}
+
+.p-spots-swiper__prev,
+.p-spots-swiper__next {
+    position: static;
+    width: 80px;
+    height: 80px;
+    background-color: $yellow;
+    background-repeat: no-repeat;
+    background-position: center center;
+    border-radius: 50%;
+}
+
+.p-spots-swiper__prev .swiper-navigation-icon,
+.p-spots-swiper__next .swiper-navigation-icon {
+    display: none;
+}
+
+.p-spots__image-pawpads {
+    @include mq(lg) {
+        position: absolute;
+        left: 0;
+        bottom: 130px;
+        width: 80px;
+    }
+
+    @include mq(xl) {
+        left: 36px;
+        bottom: 120px;
+        width: 100px;
+    }
+}
+
+
+
+.p-spots__bottom {
+    @include mq(lg) {
+        max-width: 1064px;
+        padding-inline: 80px;
+        margin-top: 8px;
+        margin-inline: auto;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    @include mq(xl) {
+        padding-inline: 20px;
+        gap: 81px;
+    }
+}
+
+.p-spots__image-spots {
+    margin-inline: auto;
+    width: 255px;
+    text-align: center;
+
+    @include mq(lg) {
+        width: 250px;
+        margin-inline: 0;
+    }
+
+    @include mq(xl) {
+        width: 495px;
+    }
+}
+
+.p-spots__bottom-text {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 11.444px;
+    color: $text-color-secondary;
+
+    @include mq(lg) {
+        margin-top: 0;
+        font-size: 16px;
+    }
+}
+
+.p-spots__button {
+    margin-top: 24px;
+    text-align: center;
+
+    @include mq(lg) {
+        margin-top: 21px;
+        margin-bottom: 5px;
+    }
+
+    @include mq(xl) {
+        margin-top: 24px;
+        margin-left: 10px;
+        margin-bottom: 0;
+    }
+}
