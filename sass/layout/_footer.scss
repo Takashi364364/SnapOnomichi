@@ -210,11 +210,29 @@
     width: 75px;
     height: 78px;
     cursor: pointer;
-    transition: filter 0.3s;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        filter 0.3s,
+        opacity 0.3s ease,
+        visibility 0s linear 0.3s;
 
     @include mq(lg) {
         width: 100px;
         height: 104px;
+    }
+
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transition:
+            filter 0.3s,
+            opacity 0.3s ease,
+            visibility 0s;
     }
 
     &:hover {

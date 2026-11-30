@@ -492,16 +492,28 @@ button {
   width: 75px;
   height: 78px;
   cursor: pointer;
-  -webkit-transition: -webkit-filter 0.3s;
-  transition: -webkit-filter 0.3s;
-  transition: filter 0.3s;
-  transition: filter 0.3s, -webkit-filter 0.3s;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-transition: opacity 0.3s ease, visibility 0s linear 0.3s, -webkit-filter 0.3s;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s, -webkit-filter 0.3s;
+  transition: filter 0.3s, opacity 0.3s ease, visibility 0s linear 0.3s;
+  transition: filter 0.3s, opacity 0.3s ease, visibility 0s linear 0.3s, -webkit-filter 0.3s;
 }
 @media screen and (min-width: 900px) {
   .l-footer__pagetop-button {
     width: 100px;
     height: 104px;
   }
+}
+.l-footer__pagetop-button.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  -webkit-transition: opacity 0.3s ease, visibility 0s, -webkit-filter 0.3s;
+  transition: opacity 0.3s ease, visibility 0s, -webkit-filter 0.3s;
+  transition: filter 0.3s, opacity 0.3s ease, visibility 0s;
+  transition: filter 0.3s, opacity 0.3s ease, visibility 0s, -webkit-filter 0.3s;
 }
 .l-footer__pagetop-button:hover {
   -webkit-filter: brightness(0.9);
@@ -769,17 +781,29 @@ button {
 }
 
 .p-drawer-content {
-  display: none;
   position: fixed;
-  padding-top: 82px;
-  padding-bottom: 82px;
+  padding-top: 0;
+  padding-bottom: 0;
   top: 64px;
   left: 0;
   width: 100%;
-  height: calc(100svh - 64px);
+  height: 0;
   background-color: #ffffff;
   z-index: 20;
+  overflow: hidden;
+  visibility: hidden;
+  -webkit-transition: height 0.3s ease, padding 0.3s ease, visibility 0s linear 0.3s;
+  transition: height 0.3s ease, padding 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.p-drawer-content.is-open {
+  height: calc(100svh - 64px);
+  padding-top: 82px;
+  padding-bottom: 82px;
   overflow-y: auto;
+  visibility: visible;
+  -webkit-transition: height 0.3s ease, padding 0.3s ease, visibility 0s;
+  transition: height 0.3s ease, padding 0.3s ease, visibility 0s;
 }
 
 .p-drawer-content__menu {
@@ -2575,9 +2599,6 @@ button {
     border-radius: 16px;
   }
 }
-.p-qa-box:first-child .p-qa-box__body {
-  display: block;
-}
 
 .p-qa-box__heading {
   padding: 10px 14px;
@@ -2679,20 +2700,34 @@ button {
 }
 
 .p-qa-box__body {
-  display: none;
-  padding-top: 16px;
-  padding-left: 14px;
-  padding-right: 14px;
-  padding-bottom: 14px;
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0 14px;
   background-color: #f5f5f5;
+  overflow: hidden;
+  -webkit-transition: grid-template-rows 0.3s ease, padding 0.3s ease;
+  transition: grid-template-rows 0.3s ease, padding 0.3s ease;
+  transition: grid-template-rows 0.3s ease, padding 0.3s ease, -ms-grid-rows 0.3s ease;
 }
 @media screen and (min-width: 900px) {
   .p-qa-box__body {
+    padding-inline: 22px;
+  }
+}
+.p-qa-box__body.is-open {
+  grid-template-rows: 1fr;
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+@media screen and (min-width: 900px) {
+  .p-qa-box__body.is-open {
     padding-top: 24px;
-    padding-left: 22px;
-    padding-right: 22px;
     padding-bottom: 22px;
   }
+}
+.p-qa-box__body > * {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .p-qa-box__answer {

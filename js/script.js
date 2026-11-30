@@ -1,4 +1,4 @@
-jQuery(function () {
+document.addEventListener("DOMContentLoaded", () => {
     initDrawerContent();
     initAboutSwiper();
     initModal();
@@ -7,23 +7,32 @@ jQuery(function () {
     initFormValidation();
     initPageTop();
     initSmoothScroll();
-})
+
+});
+
 //====================
 //ドロワーの開閉
 //====================
 function initDrawerContent() {
-    const drawerIcon = jQuery("#js-drawer-icon");
-    const drawerContents = jQuery("#js-drawer-content");
-    drawerIcon.on("click", function () {
-        drawerIcon.toggleClass("is-open");
-        drawerContents.slideToggle(300);
-        jQuery("body").toggleClass("is-fixed");
+    const drawerIcon = document.getElementById("js-drawer-icon");
+    const drawerContents = document.getElementById("js-drawer-content");
+
+    if (!drawerIcon || !drawerContents) return;
+
+    drawerIcon.addEventListener("click", () => {
+        const isOpen =drawerIcon.classList.toggle("is-open");
+
+        drawerContents.classList.toggle("is-open", isOpen);
+        document.body.classList.toggle("is-fixed", isOpen);
     });
 
-    drawerContents.find("a").on("click", function (e) {
-        e.preventDefault();
-        drawerIcon.trigger("click");
+    drawerContents.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            drawerIcon.click();
+        });
     });
+
 }
 
 
@@ -56,33 +65,55 @@ function initAboutSwiper() {
 //モーダル
 //====================
 function initModal() {
-    jQuery('.js-modal-open').on('click', function (e) {
-        e.preventDefault();
+    const modalOpenButtons = document.querySelectorAll(".js-modal-open");
+    const modalCloseButtons = document.querySelectorAll(".js-modal-close");
+    const modals = document.querySelectorAll(".js-prizes-modal");
 
-        const dialogId = jQuery(this).data('dialog');
-        const dialog = document.getElementById(dialogId);
+    //モーダルを開く
+    modalOpenButtons.forEach((button) => {
+        button.addEventListener("click", (e) => {
+            e.preventDefault();
 
-        if (dialog) {
+            const dialogId = button.dataset.dialog;
+            const dialog = document.getElementById(dialogId);
+
+            if (!dialog) return;
+
             dialog.showModal();
-        }
 
-        jQuery('html, body').addClass('is-fixed');
+            document.documentElement.classList.add("is-fixed");
+            document.body.classList.add("is-fixed");
+        });
     });
 
-    jQuery('.js-modal-close').on('click', function (e) {
-        e.preventDefault();
+    //モーダルを閉じる
+    modalCloseButtons.forEach((button) => {
+        button.addEventListener("click", (e) => {
+            e.preventDefault();
 
-        jQuery(this).closest('dialog')[0]?.close();
-        jQuery('html, body').removeClass('is-fixed');
-        jQuery(document.activeElement).blur();
+            const dialog = button.closest("dialog");
+
+            if (dialog) {
+                dialog.close();
+            }
+        });
     });
 
-    jQuery('.js-prizes-modal').on('click', function (e) {
-        if (e.target === this) {
-            this.close?.();
-        }
-        jQuery('html, body').removeClass('is-fixed');
-        jQuery(document.activeElement).blur();
+    //モーダルの背景をクリックしたとき
+    modals.forEach((dialog) => {
+        dialog.addEventListener("click", (e) => {
+            if (e.target === dialog) {
+                dialog.close();
+            }
+        });
+
+        //モーダルが閉じたとき
+        dialog.addEventListener("close", () => {
+            document.documentElement.classList.remove("is-fixed");
+            document.body.classList.remove("is-fixed");
+
+            document.activeElement.blur();
+        });
     });
 }
 
@@ -116,11 +147,28 @@ function initSpotsSwiper() {
 //アコーディオン
 //================================
 function initAccordion() {
-    jQuery('.js-accordion').on('click', function (e) {
-        e.preventDefault();
+    const accordionButtons = document.querySelectorAll(".js-accordion");
 
-        jQuery(this).toggleClass('is-open');
-        jQuery(this).next('.p-qa-box__body').stop(true, true).slideToggle();
+    accordionButtons.forEach((button) => {
+        const body = button.nextElementSibling;
+
+        if (!body || !body.classList.contains("p-qa-box__body")) return;
+
+        //初期状態を設定
+        const isOpen = button.classList.contains("is-open");
+
+        body.classList.toggle("is-open", isOpen);
+        button.setAttribute("aria-expanded", isOpen);
+
+        //クリックイベント
+        button.addEventListener("click", () => {
+            const isOpen = button.classList.toggle("is-open");
+
+            body.classList.toggle("is-open", isOpen);
+            body.inert = !isOpen;
+
+            button.setAttribute("aria-expanded", isOpen);
+        });
     });
 }
 
@@ -128,28 +176,41 @@ function initAccordion() {
 //フォームバリデーション
 //================================
 function initFormValidation() {
-    const form = jQuery("#js-form");
-    const inputElements = form.find(".js-form-input");
+    const form = document.getElementById("js-form");
 
-    form.on("submit", function (e) {
+    if (!form) return;
+
+    const inputElements = form.querySelectorAll(".js-form-input");
+
+    //フォーム送信時
+    form.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        inputElements.removeClass("is-error");
-        const isValid = form[0].checkValidity();
-        if (isValid) {
+        inputElements.forEach((input) => {
+            input.classList.remove("is-error");
+        });
+
+        if (form.checkValidity()) {
             alert("送信完了");
-            form[0].reset();
+            form.reset();
         }
     });
 
-    inputElements.on("invalid", function () {
-        jQuery(this).addClass("is-error")
-    });
+    //入力内容が無効な場合
+    inputElements.forEach((input) => {
+        input.addEventListener("invalid", () => {
+            input.classList.add("is-error");
+        });
 
-    inputElements.on("input", function () {
-        if (this.checkValidity()) {
-            jQuery(this).removeClass("is-error");
-        }
+        //入力内容が有効になった場合
+        const removeError = () => {
+            if (input.checkValidity()) {
+                input.classList.remove("is-error");
+            }
+        };
+
+        input.addEventListener("input", removeError);
+        input.addEventListener("change", removeError);
     });
 }
 
@@ -158,22 +219,30 @@ function initFormValidation() {
 //ページトップへ戻るボタン
 //================================
 function initPageTop() {
-    const pagetop = jQuery("#js-pagetop-button");
+    const pageTopButton = document.getElementById("js-pagetop-button");
 
-    jQuery(window).on("scroll", function () {
-        if (jQuery(this).scrollTop() > 300) {
-            pagetop.fadeIn();
-        } else {
-            pagetop.fadeOut();
-        }
+    if (!pageTopButton) return;
+
+    //スクロール位置に応じて表示・非表示の切り替え
+    const togglePageTopButton = () => {
+        const isVisible = window.scrollY > 300;
+
+        pageTopButton.classList.toggle("is-visible", isVisible);
+    };
+
+    window.addEventListener("scroll", togglePageTopButton, {
+        passive: true
     });
 
-    pagetop.on("click", function (e) {
-        e.preventDefault();
+    //初期状態を確認
+    togglePageTopButton();
 
-        jQuery("html, body").animate(
-            {scrollTop: 0,}, 500
-        );
+    //ページトップに戻る
+    pageTopButton.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
 }
 
@@ -181,29 +250,37 @@ function initPageTop() {
 //スムーススクロール
 //================================
 function initSmoothScroll() {
-    jQuery('a[href^="#"]').on("click", function (e) {
-        e.preventDefault();
+    const header = document.getElementById("js-header");
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
 
-        const header = jQuery("#js-header");
-        const headerHeight = header.css("position") === "fixed"
-            ? header.innerHeight()
-            : 0;
+    anchorLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
 
-        const href = jQuery(this).attr("href");
-        const target = href === "#"
-            ? jQuery("html")
-            : jQuery(href);
+            const href = link.getAttribute("href");
 
-        if (!target.length) return;
+            const target = href === "#"
+                ? document.documentElement
+                : document.getElementById(href.slice(1));
 
-        let position = target.offset().top - headerHeight;
+            if (!target) return;
 
-        if (position < 0) {
-            position = 0;
-        }
+            const headerHeight = header &&
+                window.getComputedStyle(header).position === "fixed"
+                ? header.offsetHeight
+                : 0;
 
-        jQuery("html, body").animate(
-            { scrollTop: position }, 500, "swing"
-        );
+            const targetTop = target === document.documentElement
+                ? 0
+                : window.scrollY + target.getBoundingClientRect().top;
+
+            const position = Math.max(targetTop - headerHeight, 0);
+
+            //スムーススクロール
+            window.scrollTo({
+                top: position,
+                behavior: "smooth"
+            });
+        });
     });
 }
