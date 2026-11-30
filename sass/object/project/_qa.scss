@@ -39,10 +39,6 @@
     @include mq(lg) {
         border-radius: 16px;
     }
-
-    &:first-child .p-qa-box__body {
-        display: block;
-    }
 }
 
 .p-qa-box__heading {
@@ -140,18 +136,34 @@
 
 
 .p-qa-box__body {
-    display: none;
-    padding-top: 16px;
-    padding-left: 14px;
-    padding-right: 14px;
-    padding-bottom: 14px;
+    display: grid;
+    grid-template-rows: 0fr;
+    padding: 0 14px;
     background-color: $gray;
+    overflow: hidden;
+
+    transition:
+        grid-template-rows 0.3s ease,
+        padding 0.3s ease;
 
     @include mq(lg) {
-        padding-top: 24px;
-        padding-left: 22px;
-        padding-right: 22px;
-        padding-bottom: 22px;
+        padding-inline: 22px;
+    }
+
+    &.is-open {
+        grid-template-rows: 1fr;
+        padding-top: 16px;
+        padding-bottom: 14px;
+
+        @include mq(lg) {
+            padding-top: 24px;
+            padding-bottom: 22px;
+        }
+    }
+
+    > * {
+        min-height: 0;
+        overflow: hidden;
     }
 }
 

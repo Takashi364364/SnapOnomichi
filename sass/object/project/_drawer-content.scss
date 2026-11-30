@@ -2,17 +2,35 @@
 @use "../../foundation/mixin" as *;
 
 .p-drawer-content {
-    display: none;
     position: fixed;
-    padding-top: 82px;
-    padding-bottom: 82px;
+    padding-top: 0;
+    padding-bottom: 0;
     top: 64px;
     left: 0;
     width: 100%;
-    height: calc(100svh - 64px);
+    height: 0;
     background-color: $white;
     z-index: 20;
+    overflow: hidden;
+    visibility: hidden;
+
+    transition:
+        height 0.3s ease,
+        padding 0.3s ease,
+        visibility 0s linear 0.3s;
+}
+
+.p-drawer-content.is-open {
+    height: calc(100svh - 64px);
+    padding-top: 82px;
+    padding-bottom: 82px;
     overflow-y: auto;
+    visibility: visible;
+
+    transition:
+        height 0.3s ease,
+        padding 0.3s ease,
+        visibility 0s;
 }
 
 .p-drawer-content__menu {
