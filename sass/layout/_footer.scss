@@ -257,7 +257,7 @@
         left: 0;
         width: 100%;
         height: 45.7px;
-        background-image: url(../../../img/sp/wave-top-sp.svg),
+        background-image: url(../img/sp/wave-top-sp.svg),
         linear-gradient(to bottom, transparent 13px, $dark-blue 13px);
         background-repeat: repeat-x;
         background-position: left -6px center;
@@ -265,7 +265,7 @@
 
         @include mq(lg) {
             height: 120px;
-            background-image: url(../../../img/wave-top-pc.svg),
+            background-image: url(../img/wave-top-pc.svg),
             linear-gradient(to bottom, transparent 33px, $dark-blue 33px);
             background-position: left -3px center;
         }

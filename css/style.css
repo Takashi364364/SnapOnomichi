@@ -538,7 +538,7 @@ button {
   left: 0;
   width: 100%;
   height: 45.7px;
-  background-image: url(../../../img/sp/wave-top-sp.svg), linear-gradient(to bottom, transparent 13px, #67b0c7 13px);
+  background-image: url(../img/sp/wave-top-sp.svg), linear-gradient(to bottom, transparent 13px, #67b0c7 13px);
   background-repeat: repeat-x;
   background-position: left -6px center;
   background-size: contain;
@@ -546,7 +546,7 @@ button {
 @media screen and (min-width: 900px) {
   .l-footer__bottom::before {
     height: 120px;
-    background-image: url(../../../img/wave-top-pc.svg), linear-gradient(to bottom, transparent 33px, #67b0c7 33px);
+    background-image: url(../img/wave-top-pc.svg), linear-gradient(to bottom, transparent 33px, #67b0c7 33px);
     background-position: left -3px center;
   }
 }
@@ -1670,7 +1670,7 @@ button {
   left: 50%;
   width: 7px;
   height: 34px;
-  background-image: url(../../../img/sp/how-to-enter_step-line-sp.png);
+  background-image: url(../img/sp/how-to-enter_step-line-sp.png);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
@@ -1682,7 +1682,7 @@ button {
     left: auto;
     width: 80px;
     height: 20px;
-    background-image: url(../../../img/how-to-enter_step-line-pc.png);
+    background-image: url(../img/how-to-enter_step-line-pc.png);
     -webkit-transform: initial;
             transform: initial;
   }
@@ -1800,7 +1800,7 @@ button {
   left: 12px;
   width: 20px;
   height: 20px;
-  background-image: url(../../../img/how-to-enter_icon-instagram.svg);
+  background-image: url(../img/how-to-enter_icon-instagram.svg);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
@@ -1858,7 +1858,7 @@ button {
 }
 .p-prizes__contents::before {
   background-color: transparent;
-  background-image: url(../../../img/sp/prizes_background-top-sp.svg);
+  background-image: url(../img/sp/prizes_background-top-sp.svg);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -1871,7 +1871,7 @@ button {
 }
 @media screen and (min-width: 900px) {
   .p-prizes__contents::before {
-    background-image: url(../../../img/prizes_background-top-pc.svg);
+    background-image: url(../img/prizes_background-top-pc.svg);
     width: 365px;
     height: 148px;
   }
@@ -2240,23 +2240,23 @@ button {
 .p-spots::before {
   top: 1px;
   height: 46.7px;
-  background-image: url(../../img/sp/wave-top-sp.svg), linear-gradient(to bottom, transparent 13px, #67b0c7 13px);
+  background-image: url(../img/sp/wave-top-sp.svg), linear-gradient(to bottom, transparent 13px, #67b0c7 13px);
 }
 @media screen and (min-width: 900px) {
   .p-spots::before {
     height: 120px;
-    background-image: url(../../img/wave-top-pc.svg), linear-gradient(to bottom, transparent 33px, #67b0c7 33px);
+    background-image: url(../img/wave-top-pc.svg), linear-gradient(to bottom, transparent 33px, #67b0c7 33px);
   }
 }
 .p-spots::after {
   bottom: 0;
   height: 46px;
-  background-image: url(../../img/sp/wave-bottom-sp.svg), linear-gradient(to top, transparent 13px, #67b0c7 13px);
+  background-image: url(../img/sp/wave-bottom-sp.svg), linear-gradient(to top, transparent 13px, #67b0c7 13px);
 }
 @media screen and (min-width: 900px) {
   .p-spots::after {
     height: 120px;
-    background-image: url(../../img/wave-bottom-pc.svg), linear-gradient(to top, transparent 33px, #67b0c7 33px);
+    background-image: url(../img/wave-bottom-pc.svg), linear-gradient(to top, transparent 33px, #67b0c7 33px);
   }
 }
 
@@ -2310,7 +2310,7 @@ button {
   left: 0;
   width: 28px;
   height: 28px;
-  background-image: url(../../../img/spots_icon-star.svg);
+  background-image: url(../img/spots_icon-star.svg);
   background-color: transparent;
   background-repeat: no-repeat;
   background-size: contain;
@@ -2442,11 +2442,11 @@ button {
 }
 
 .p-spots-swiper__prev {
-  background-image: url(../../../img/spots-swiper_arrow-prev.svg);
+  background-image: url(../img/spots-swiper_arrow-prev.svg);
 }
 
 .p-spots-swiper__next {
-  background-image: url(../../../img/spots-swiper_arrow-next.svg);
+  background-image: url(../img/spots-swiper_arrow-next.svg);
 }
 
 .p-spots-swiper__prev,
@@ -3078,7 +3078,7 @@ button {
      -moz-appearance: none;
           appearance: none;
   cursor: pointer;
-  background-image: url(../../../img/icon-form-arrow.svg), linear-gradient(to left, #9ed0e0 52px, #f5f5f5 52px);
+  background-image: url(../img/icon-form-arrow.svg), linear-gradient(to left, #9ed0e0 52px, #f5f5f5 52px);
   background-repeat: no-repeat, no-repeat;
   background-position: center right 18.65px, center center;
   background-size: 14.9px 8.78px, cover;
@@ -3093,7 +3093,7 @@ button {
   outline: none;
 }
 .p-form-select.is-error {
-  background-image: url(../../../img/icon-form-arrow.svg), linear-gradient(to left, #ce2073 52px, #fff0f7 52px);
+  background-image: url(../img/icon-form-arrow.svg), linear-gradient(to left, #ce2073 52px, #fff0f7 52px);
   border-color: #ce2073;
 }
 
@@ -3237,7 +3237,7 @@ button {
   left: 5px;
   width: 14px;
   height: 9px;
-  background-image: url(../../../img/icon-checkbox-checked.svg);
+  background-image: url(../img/icon-checkbox-checked.svg);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: contain;
