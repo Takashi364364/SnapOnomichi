@@ -29,12 +29,12 @@
     &::before {
         top: 1px;
         height: 46.7px;
-        background-image: url(../../img/sp/wave-top-sp.svg),
+        background-image: url(../img/sp/wave-top-sp.svg),
         linear-gradient(to bottom, transparent 13px, $dark-blue 13px);
 
         @include mq(lg) {
             height: 120px;
-            background-image: url(../../img/wave-top-pc.svg),
+            background-image: url(../img/wave-top-pc.svg),
             linear-gradient(to bottom, transparent 33px, $dark-blue 33px);
         }
     }
@@ -42,12 +42,12 @@
     &::after {
         bottom: 0;
         height: 46px;
-        background-image: url(../../img/sp/wave-bottom-sp.svg),
+        background-image: url(../img/sp/wave-bottom-sp.svg),
         linear-gradient(to top, transparent 13px, $dark-blue 13px);
 
         @include mq(lg) {
             height: 120px;
-            background-image: url(../../img/wave-bottom-pc.svg),
+            background-image: url(../img/wave-bottom-pc.svg),
             linear-gradient(to top, transparent 33px, $dark-blue 33px);
         }
     }
@@ -96,7 +96,7 @@
         left: 0;
         width: 28px;
         height: 28px;
-        background-image: url(../../../img/spots_icon-star.svg);
+        background-image: url(../img/spots_icon-star.svg);
         background-color: transparent;
         background-repeat: no-repeat;
         background-size: contain;
@@ -216,11 +216,11 @@
 }
 
 .p-spots-swiper__prev {
-    background-image: url(../../../img/spots-swiper_arrow-prev.svg);
+    background-image: url(../img/spots-swiper_arrow-prev.svg);
 }
 
 .p-spots-swiper__next {
-    background-image: url(../../../img/spots-swiper_arrow-next.svg);
+    background-image: url(../img/spots-swiper_arrow-next.svg);
 }
 
 .p-spots-swiper__prev,

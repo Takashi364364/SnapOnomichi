@@ -42,7 +42,7 @@
 
     &::before {
         background-color: transparent;
-        background-image: url(../../../img/sp/prizes_background-top-sp.svg);
+        background-image: url(../img/sp/prizes_background-top-sp.svg);
         background-repeat: no-repeat;
         background-position: center center;
         background-size: cover;
@@ -53,7 +53,7 @@
         transform: translateX(-50%);
 
         @include mq(lg) {
-            background-image: url(../../../img/prizes_background-top-pc.svg);
+            background-image: url(../img/prizes_background-top-pc.svg);
             width: 365px;
             height: 148px;
         }
